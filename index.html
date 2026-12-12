@@ -22,6 +22,7 @@ strong{color:var(--ink);font-weight:600}
 hr{border:0;border-top:1px solid var(--rule);margin:2.6rem 0}
 .note{color:var(--ink);font-weight:600;line-height:1.6;margin:0 0 2.2rem}
 .thanks{font-size:1.02rem;margin:0 0 2.8rem}
+.actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.75rem;margin-top:1.4rem}
 .cta{display:inline-flex;align-items:center;gap:.55rem;background:#0b0d10;color:#fff;text-decoration:none;font-size:.9rem;font-weight:600;letter-spacing:1.4px;padding:1.05rem 1.9rem;border-radius:999px;transition:transform .2s,box-shadow .2s}
 .cta svg{transition:transform .2s}
 .cta:hover{transform:translateY(-1px);box-shadow:0 3px 8px rgba(11,13,16,.16)}
@@ -41,10 +42,12 @@ hr{border:0;border-top:1px solid var(--rule);margin:2.6rem 0}
 <p class="note"><strong>Non esistono risposte giuste o sbagliate — sentiti libero di rispondere come ti sembra più appropriato.</strong></p>
 <p class="thanks">✨ Ti ringraziamo per la tua preziosa collaborazione.</p>
 <hr>
+<div class="actions">
 <a class="cta" id="startBtn" href="task-tabs.html?task=1">
 INIZIA IL TEST
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
 </a>
+</div>
 </main>
 <script src="tasks.js"></script>
 <script>
