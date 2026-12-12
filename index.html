@@ -14,7 +14,7 @@ body{margin:0;background:var(--bg);color:var(--body);font-family:"Jost",system-u
 .sheet{width:100%;max-width:680px}
 h1{font-weight:400;font-size:clamp(2.4rem,6vw,3.4rem);color:var(--ink);letter-spacing:.5px;margin:0 0 1.6rem}
 .lead{font-size:1.06rem;line-height:1.65;margin:0 0 1.9rem}
-.intro-label,.tasks-label{font-size:1.06rem;line-height:1.5;margin:0 0 1.5rem}
+.intro-label{font-size:1.06rem;line-height:1.5;margin:0 0 1.5rem}
 ol{list-style:none;counter-reset:step;margin:0;padding:0}
 ol li{counter-increment:step;display:grid;grid-template-columns:2.4rem 1fr;gap:.6rem;margin-bottom:.7rem;font-size:1.06rem;line-height:1.65}
 ol li::before{content:counter(step) ".";font-size:1.15rem;font-weight:600;color:var(--muted)}
@@ -22,84 +22,46 @@ strong{color:var(--ink);font-weight:600}
 hr{border:0;border-top:1px solid var(--rule);margin:2.6rem 0}
 .note{color:var(--ink);font-weight:600;line-height:1.6;margin:0 0 2.2rem}
 .thanks{font-size:1.02rem;margin:0 0 2.8rem}
-.task-row{display:flex;gap:.75rem;max-width:680px}
-.task-tile{position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;border-radius:1rem;border:1px solid rgba(0,0,0,.1);background:#fff;padding:1.25rem;box-shadow:0 1px 3px rgba(0,0,0,.06);flex:1;min-height:130px;cursor:pointer;text-decoration:none;transition:box-shadow .2s,transform .2s}
-.task-tile:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.1)}
-.task-tile:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.task-tile::before{content:'';position:absolute;top:0;right:0;width:3.5rem;height:3.5rem;border-bottom-left-radius:1.5rem;background:rgba(0,0,0,.05);transition:width .2s,height .2s}
-.task-tile:hover::before{width:4rem;height:4rem}
-.arrow{align-self:flex-end;position:relative;z-index:1;color:#9a9488;line-height:0;transition:color .2s}
-.arrow svg{display:block;width:16px;height:16px;stroke-width:1.5;transition:stroke-width .2s}
-.task-tile:hover .arrow{color:#33352f}
-.task-tile:hover .arrow svg{stroke-width:2}
-.label{font-size:1.25rem;font-weight:500;color:#1c1c1c;margin-top:auto;line-height:1.2}
-.task-tile:hover .label{font-weight:600}
-.task-check{position:relative;z-index:1;display:none;margin-top:.35rem;font-size:.85rem;color:var(--muted)}
-.check-icon{color:#2e7d32;font-weight:700}
-.task-tile.opened .task-check{display:block}
-@media(max-width:640px){body{padding:3rem 1.2rem}.task-row{flex-wrap:wrap}.task-tile{flex:1 1 45%}}
+.cta{display:inline-flex;align-items:center;gap:.55rem;background:#0b0d10;color:#fff;text-decoration:none;font-size:.9rem;font-weight:600;letter-spacing:1.4px;padding:1.05rem 1.9rem;border-radius:999px;transition:transform .2s,box-shadow .2s}
+.cta svg{transition:transform .2s}
+.cta:hover{transform:translateY(-1px);box-shadow:0 3px 8px rgba(11,13,16,.16)}
+.cta:hover svg{transform:translateX(2px)}
+.cta:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media(max-width:640px){body{padding:3rem 1.2rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main class="sheet">
 <h1>Caro partecipante,</h1>
-<p class="lead" id="lead">Oggi ti chiederemo di compiere alcuni task sul <strong>[nome del prodotto]</strong>, usando [dispositivo].</p>
+<p class="lead" id="lead"></p>
 <p class="intro-label">Alcune informazioni utili da sapere:</p>
-<ol>
-<li><span>Non serve alcuna preparazione: ti guideremo passo passo.</span></li>
-<li><span>Ricordati di <strong>commentare ad alta voce</strong> tutti i passaggi che fai.</span></li>
-<li id="infoAmbiente"><span>Il test si svolge su ambiente di test: non preoccuparti se i dati che vedrai non saranno del tutto reali. Saranno comunque sufficienti a portare a termine ciascun task e a raccogliere i tuoi pensieri al riguardo.</span></li>
-<li id="infoRileggi"><span>Puoi rileggere le <strong>istruzioni del task</strong> in qualsiasi momento, anche mentre lo stai svolgendo.</span></li>
-</ol>
+<ol id="istruzioni"></ol>
 <hr>
-<p class="note">Non esistono risposte giuste o sbagliate — sentiti libero di rispondere come ti sembra più appropriato.</p>
+<p class="note"><strong>Non esistono risposte giuste o sbagliate — sentiti libero di rispondere come ti sembra più appropriato.</strong></p>
 <p class="thanks">✨ Ti ringraziamo per la tua preziosa collaborazione.</p>
 <hr>
-<p class="tasks-label">Apri un task per iniziare:</p>
-<div class="task-row" id="taskRow"></div>
+<a class="cta" id="startBtn" href="task-tabs.html?task=1">
+Inizia il test
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+</a>
 </main>
 <script src="tasks.js"></script>
 <script>
-/* Le tessere nascono da tasks.js: una per ogni task, in ordine di numero.
-   Tutte aprono la stessa pagina di istruzioni.
-   Non apriamo automaticamente il questionario (evitiamo popup bloccati dall'azienda):
-   si apre dall'interno della pagina del task. */
-/* Introduzione: frase di apertura e informazioni sull'ambiente
-   prese da PAGINA_INIZIALE in tasks.js. */
-const INFO_AMBIENTE = {
-  test: "Il test si svolge su ambiente di test: non preoccuparti se i dati che vedrai non saranno del tutto reali. Saranno comunque sufficienti a portare a termine ciascun task e a raccogliere i tuoi pensieri al riguardo.",
-  prototipo: "Il test si svolge su prototipi: non preoccuparti se le interazioni e i dati che vedrai non saranno del tutto reali. Saranno comunque sufficienti a portare a termine ciascun task e a raccogliere i tuoi pensieri al riguardo."
-};
-if (typeof PAGINA_INIZIALE !== "undefined") {
-  const pi = PAGINA_INIZIALE;
-  const ambiente = pi.ambiente === "prototipo" ? "prototipo" : "test";
-  document.getElementById("lead").innerHTML =
-    "Oggi ti chiederemo di compiere alcuni task " + pi.prodotto + ", usando " + pi.dispositivo + ".";
-  document.querySelector("#infoAmbiente span").textContent = INFO_AMBIENTE[ambiente];
-  document.getElementById("infoRileggi").style.display = ambiente === "test" ? "" : "none";
-}
+/* Tutti i testi vengono da tasks.js:
+   - frase di apertura da PAGINA_INIZIALE ("un task" se TASKS ne ha uno, altrimenti "alcuni task");
+   - elenco numerato da ISTRUZIONI.
+   Il bottone apre il primo task nella stessa scheda. */
+const taskIds = Object.keys(TASKS).sort((a, b) => Number(a) - Number(b));
+const pi = PAGINA_INIZIALE;
+document.getElementById("lead").innerHTML =
+  "Oggi ti chiederemo di compiere " + (taskIds.length === 1 ? "un task " : "alcuni task ") +
+  pi.prodotto + ", usando " + pi.dispositivo + ".";
 
-const TASK_PAGE = "task-tabs.html";
-const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>';
-const row = document.getElementById("taskRow");
+document.getElementById("istruzioni").innerHTML =
+  ISTRUZIONI.map((t) => "<li><span>" + t + "</span></li>").join("");
 
-Object.keys(TASKS)
-  .sort((a, b) => Number(a) - Number(b))
-  .forEach((n) => {
-    const tile = document.createElement("a");
-    tile.className = "task-tile";
-    tile.dataset.task = n;
-    tile.target = "_blank";
-    tile.rel = "noopener";
-    tile.href = TASK_PAGE + "?task=" + encodeURIComponent(n);
-    tile.innerHTML =
-      '<span class="arrow">' + ARROW + '</span>' +
-      '<span class="label">Task ' + n + '</span>' +
-      '<span class="task-check"><span class="check-icon">✓</span> Aperto</span>';
-    tile.addEventListener("click", () => tile.classList.add("opened"));
-    row.appendChild(tile);
-  });
+document.getElementById("startBtn").href = "task-tabs.html?task=" + encodeURIComponent(taskIds[0]);
 </script>
 </body>
 </html>

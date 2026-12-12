@@ -1,60 +1,36 @@
-/* CONTENUTI DEL TEST — è l'unico file da modificare.
-   Per ogni test si compilano PAGINA_INIZIALE e TASKS.
-   Lo leggono index.html (introduzione e una tessera per ogni task)
-   e task-tabs.html. */
+// Test di usabilità "Onboarding digitale – Inbank web" (in presenza, su smartphone)
+// Unico file da modificare: testi della pagina iniziale e del task.
 
-/* PAGINA INIZIALE — completa la frase di apertura:
-   "Oggi ti chiederemo di compiere alcuni task " + prodotto + ", usando " + dispositivo + "." */
+// Pagina iniziale
 const PAGINA_INIZIALE = {
-  prodotto: "sul <strong>[nome del prodotto]</strong>", // es. "sul <strong>portale Ourbank</strong>", "sull'<strong>app Inbank</strong>"
-  dispositivo: "[dispositivo]",                         // es. "mouse e tastiera", "lo smartphone"
-  ambiente: "test"                                      // "test" oppure "prototipo"
+  prodotto: 'su <strong>Inbank</strong>',     // con la preposizione
+  dispositivo: 'lo smartphone',
+  ambiente: 'test'                              // 'test' oppure 'prototipo'
 };
 
-/* TASK — url / counter / title / scenario / activities / survey.
-   Utenza e password vanno sempre nella prima attività del task 1.
+// Punti dell'elenco "Alcune informazioni utili da sapere"
+const ISTRUZIONI = [
+  'Ricordati di <strong>commentare ad alta voce</strong> tutti i passaggi che fai.',
+  'Il <strong>test si svolge su ambiente di test</strong>: ti verranno richiesti i tuoi dati personali ma non preoccuparti poiché servono solo per portare a termine il task e non verranno in alcun modo conservati.',
+  'Tieni a portata di mano <strong>almeno due</strong> di questi documenti: <strong>CIE</strong>, <strong>passaporto + tessera sanitaria</strong>, <strong>patente + tessera sanitaria</strong>.',
+  'Puoi rileggere le <strong>istruzioni del task</strong> in qualsiasi momento, anche mentre lo stai svolgendo.'
+];
 
-   Nel testo si può usare:
-   <strong>…</strong>            grassetto
-   <span class="caps">…</span>   maiuscolo (per le voci che sul sito
-                                 compaiono in maiuscolo: Password, Utente…)
+// Questionario usato quando un task non ha "survey"
+const QUESTIONARIO_URL = '';
 
-   activities accetta una sola attività o un elenco: con una sola
-   l'etichetta è "ATTIVITÀ", con due o più vengono numerate.
-
-   Per aggiungere un task copia un blocco, dagli il numero successivo
-   e aggiorna counter in tutti i task (1/3, 2/3, 3/3…). */
+// Solo per le prove: non usato in questo test (il task si svolge sullo smartphone). Va lasciato vuoto.
+const OVERRIDE_URL = '';
 
 const TASKS = {
   1: {
-    url: "[indirizzo dell'ambiente]",
-    counter: "1/2",
-    title: "[Titolo del task]",
-    scenario: "Immagina di [scenario].",
+    url: '',   // vuoto: niente "Inizia il task" né sito da aprire, il partecipante lavora sullo smartphone
+    counter: '1/1',
+    title: 'Task 1',
+    scenario: 'Immagina di voler aprire un nuovo conto corrente con la tua banca e di volerlo fare da casa, senza andare in filiale.',
     activities: [
-      "Accedi con <span class=\"caps\">Utenza</span> <strong>[utenza]</strong> e <span class=\"caps\">Password</span> <strong>[password]</strong>.",
-      "[attività, con i dati in <strong>grassetto</strong>]"
+      'Apri un conto corrente online usando i <strong>tuoi dati</strong> e la tua <strong>carta d\'identità elettronica</strong>, fino alla <strong>firma del contratto</strong>.<br><br>Compila inserendo <strong>tutti i tuoi dati</strong>, ad eccezione di:<br>Indirizzo di residenza: <strong>Via Trento 1, Brescia</strong><br>Indirizzo email: <strong>florinda.sgobba@consulenti.allitude.it</strong>'
     ],
-    survey: "[link al questionario]"
-  },
-
-  2: {
-    url: "[indirizzo dell'ambiente]",
-    counter: "2/2",
-    title: "[Titolo del task]",
-    scenario: "Immagina di [scenario].",
-    activities: [
-      "[attività, con i dati in <strong>grassetto</strong>]"
-    ],
-    survey: "[link al questionario]"
+    survey: 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=d8jb2eQpc0SYVdPbeK5DG6kiaE3bgCdJs4KiMns9EDNURTVZQUhEN0NHM0hOM0NURlY4VFZQSEkwVyQlQCN0PWcu'
   }
 };
-
-/* QUESTIONARIO — fallback se un task non ha la voce survey.
-   Si apre in una scheda accanto quando si apre un task.
-   Stringa vuota per non aprire nessun questionario. */
-const QUESTIONARIO_URL = "";
-
-/* PROVA — sostituisce l'indirizzo di tutti i task.
-   Rimetti la stringa vuota prima del test con i partecipanti. */
-const OVERRIDE_URL = "";

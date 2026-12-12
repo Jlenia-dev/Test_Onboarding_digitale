@@ -183,7 +183,7 @@
         <line x1="12" y1="8" x2="12" y2="12"></line>
         <circle cx="12" cy="16" r="0.5"></circle>
       </svg>
-      <p class="text">Il task si apre in una nuova scheda: puoi tornare qui a rileggere le istruzioni quando vuoi.</p>
+      <p class="text" id="hintText">Il task si apre in una nuova scheda: puoi tornare qui a rileggere le istruzioni quando vuoi.</p>
     </div>
 
     <div class="actions">
@@ -252,7 +252,15 @@
   document.title = task.title + " — Test di usabilità";
   counterEl.textContent = task.counter;
   titleEl.textContent = task.title;
-  startBtn.href = url;
+  /* Senza url (task svolto su un altro dispositivo, es. smartphone):
+     niente "Inizia il task" e nessun sito da aprire; resta solo il questionario. */
+  if (url) {
+    startBtn.href = url;
+  } else {
+    startBtn.remove();
+    document.getElementById('hintText').textContent =
+      "Puoi rileggere le istruzioni quando vuoi, al termine del test compila il questionario.";
+  }
 
   /* Il questionario non si apre automaticamente insieme al task: lo lasciamo
      all'azione esplicita dell'utente tramite il pulsante "Compila questionario". */
