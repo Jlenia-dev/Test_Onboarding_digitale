@@ -30,7 +30,7 @@ const TASKS = {
     scenario: 'Immagina di voler aprire un nuovo conto corrente con la tua banca e di volerlo fare da casa, senza andare in filiale.',
     activities: [
       '<p>Apri un conto corrente online usando i <strong>tuoi dati</strong> e la tua <strong>carta d\'identità elettronica</strong>, fino alla <strong>firma del contratto</strong>.</p>' +
-      '<p>Compila inserendo <strong>tutti i tuoi dati</strong>, ad eccezione di:</p>' +
+      '<p style="margin-top:1.65rem">Compila inserendo <strong>tutti i tuoi dati</strong>, ad eccezione di:</p>' +
       '<ul>' +
         '<li>Indirizzo di residenza: <strong>Via Trento 1, Brescia</strong></li>' +
         '<li>Indirizzo email: <strong>florinda.sgobba@consulenti.allitude.it</strong></li>' +
