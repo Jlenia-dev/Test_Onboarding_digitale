@@ -32,7 +32,7 @@ const TASKS = {
       '<p>Apri un conto corrente online usando i <strong>tuoi dati</strong> e la tua <strong>carta d\'identità elettronica</strong>, fino alla <strong>firma del contratto</strong>.</p>' +
       '<p style="margin-top:1.65rem">Compila inserendo <strong>tutti i tuoi dati</strong>, ad eccezione di:</p>' +
       '<ul>' +
-        '<li>Indirizzo di residenza: <strong>Via Trento 1, Brescia</strong></li>' +
+        '<li>Indirizzo di residenza: <strong>Via Trento 1, 25128, Brescia</strong></li>' +
         '<li>Indirizzo email: <strong>florinda.sgobba@consulenti.allitude.it</strong></li>' +
       '</ul>'
     ],
