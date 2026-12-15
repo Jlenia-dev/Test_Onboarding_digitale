@@ -12,7 +12,7 @@ const PAGINA_INIZIALE = {
 const ISTRUZIONI = [
   'Ricordati di <strong>commentare ad alta voce</strong> tutti i passaggi che fai.',
   'Il <strong>test si svolge su ambiente di test</strong>: ti verranno richiesti i tuoi dati personali ma non preoccuparti poiché servono solo per portare a termine il task e non verranno in alcun modo conservati.',
-  'Tieni a portata di mano <strong>almeno due</strong> di questi documenti: <strong>CIE</strong>, <strong>passaporto + tessera sanitaria</strong>, <strong>patente + tessera sanitaria</strong>.',
+  'Tieni a portata di mano il tuo <strong>smartphone</strong> e <strong>almeno due</strong> di questi documenti: <strong>CIE</strong>, <strong>passaporto + tessera sanitaria</strong>, <strong>patente + tessera sanitaria</strong>.',
   'Puoi rileggere le <strong>istruzioni del task</strong> in qualsiasi momento, anche mentre lo stai svolgendo.'
 ];
 
